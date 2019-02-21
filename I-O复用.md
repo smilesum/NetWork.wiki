@@ -13,4 +13,9 @@ return:
 =0:超时退出
 >0:有事件发生
 
+typedef	struct fd_set {
+	__int32_t	fds_bits[__DARWIN_howmany(__DARWIN_FD_SETSIZE, __DARWIN_NFDBITS)];
+} fd_set;
+传入参数时：fd_set:某bit为为1，代表我们关心该时间
+select返回后:某bit为1，代表该时间发生
 ```
