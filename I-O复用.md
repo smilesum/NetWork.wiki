@@ -1,0 +1,15 @@
+## select
+```c++
+int select(int maxfd, fd_set *readset, fd_set *writeset, fd_set *exceptset, struct timeval *timeout)
+```
+arg:
+1. maxfd,加入的最大文件描述符+1
+2. readset：关心读事件发生时的套接字集合
+3. writeset:关心写事件发生时的套接字集合
+4. except: 关心异常事件发生时的套接字集合
+5. timeout:指定超时时间
+return:
+<0:发生异常
+=0:超时退出
+>0:有事件发生
+
