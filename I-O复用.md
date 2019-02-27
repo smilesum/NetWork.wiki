@@ -11,7 +11,7 @@ arg:
 return:
 <0:发生异常
 =0:超时退出
->0:有事件发生
+>0:准备就绪的描述符数
 */
 
 typedef	struct fd_set {
