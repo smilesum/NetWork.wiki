@@ -71,11 +71,11 @@ int main()
     epfd = epoll_create(256);
     ev.data.fd=listenfd; 
     ev.events=EPOLLIN|EPOLLET;  //边缘触发
-    epoll_ctl(epfd,EPOLL_CTL_ADD,listenfd,&ev);
+    epoll_ctl(epfd,EPOLL_CTL_ADD,listenfd,&ev);  //注册关心的文件描述符和事件
     
     for(;;)
     {
-        nfds=epoll_wait(epfd,events,20,500); 
+        nfds=epoll_wait(epfd,events,20,500);   
         for(i=0; i<nfds; i++)
         {
             if (listenfd == events[i].data.fd)
@@ -113,7 +113,7 @@ int main()
             else if( events[i].events&EPOLLOUT )
             {
                 sockfd = events[i].data.fd;  
-                send(sockfd, "Hello!", 7, 0);  
+                send(sockfd, "Hello!", 7, 0);   //7是发送的buffer长度，即"Hello!"的长度
                   
                 ev.data.fd=sockfd;  
                 ev.events=EPOLLIN|EPOLLET;  
