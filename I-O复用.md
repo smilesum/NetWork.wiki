@@ -1,3 +1,7 @@
+## epoll比select高效原因
+1. select返回后需要遍历确定哪些I/O事件到达效率较低，而epool采用回调机制直接返回到达的事件
+2. select需要将文件描述符数据结构拷贝进内核，再拷贝出来。而epoll创建的数据结构本身就存在于内核，返回时也是用mmap共享存储区，拷贝的次数大大减少。
+
 ## select、poll、epoll原理介绍
 ```c++
 int select(int maxfd, fd_set *readset, fd_set *writeset, fd_set *exceptset, struct timeval *timeout)
@@ -294,9 +298,9 @@ int main()
                 }
                 ev.data.fd=connfd; 
                 ev.events=EPOLLIN|EPOLLET;
-                epoll_ctl(epfd,EPOLL_CTL_ADD,connfd,&ev);                
+                epoll_ctl(epfd,EPOLL_CTL_ADD,connfd,&ev);    //继续监听连接的到达            
             }
-            else if (events[i].events & EPOLLIN)
+            else if (events[i].events & EPOLLIN)   //有套接字可读
             {
                 if ( (sockfd = events[i].data.fd) < 0)  
                     continue;  
@@ -311,11 +315,11 @@ int main()
                     buf[n]='\0';
                     printf("Socket %d said : %s\n",sockfd,buf);
                     ev.data.fd=sockfd; 
-                    ev.events=EPOLLOUT|EPOLLET;
+                    ev.events=EPOLLOUT|EPOLLET;      //从套接字读到数据后，改为等待写出
                     epoll_ctl(epfd,EPOLL_CTL_MOD,connfd,&ev);
                 }
             }
-            else if( events[i].events&EPOLLOUT )
+            else if( events[i].events&EPOLLOUT )   //有套接字可写
             {
                 sockfd = events[i].data.fd;  
                 send(sockfd, "Hello!", 7, 0);   //7是发送的buffer长度，即"Hello!"的长度
