@@ -17,7 +17,7 @@ FxlRugatx63JLv7CWMD6UB_O_r
 ```
 
 ## POST请求
-```html
+```http
 POST /search HTTP/1.1  
 Accept: image/gif, image/x-xbitmap, image/jpeg, image/pjpeg, application/vnd.ms-excel, application/vnd.ms-powerpoint, 
 application/msword, application/x-silverlight, application/x-shockwave-flash, */*  
@@ -35,7 +35,7 @@ hl=zh-CN&source=hp&q=domety
 ```
 
 ## http相应
-```html
+```http
 HTTP/1.1 200 OK
 Date: Sat, 31 Dec 2005 23:59:59 GMT
 Content-Type: text/html;charset=ISO-8859-1
